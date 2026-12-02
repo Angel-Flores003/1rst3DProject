@@ -10,7 +10,6 @@ public class ChangeAnimation : MonoBehaviour
 		anim = GetComponent<Animator>();
 	}
 
-
 	// Update is called once per frame
 	public void OnDance(InputAction.CallbackContext context)
 	{

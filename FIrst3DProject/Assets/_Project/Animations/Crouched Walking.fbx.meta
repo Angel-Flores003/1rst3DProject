@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: ad621ba7ba472c14f8b540c9db003654
+guid: 84888c1892cdff84fb54aa33681668b9
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
@@ -32,11 +32,11 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: Standard Walk
+      name: CrouchWalk
       takeName: mixamo.com
       internalID: -203655887218126122
       firstFrame: 0
-      lastFrame: 70
+      lastFrame: 62
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

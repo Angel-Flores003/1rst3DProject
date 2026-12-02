@@ -31,6 +31,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+
 
 #if UNITY_EDITOR // only required if using the Menu Item function at the end of this script
 using UnityEditor; 
@@ -145,6 +147,77 @@ public class PlayerController : MonoBehaviour
 	private float ceilingOffsetY = 0;                // calculated offset relative to height
 	[Space(5)]
 	public bool cursorActive = false;                // cursor state
+
+
+	[Space(5)]
+	public InputAction lookAction = new InputAction("Look", InputActionType.Value, "<Mouse>/delta");
+	public InputAction moveAction = new InputAction("Move", InputActionType.Value);
+	public InputAction runAction = new InputAction("Run", InputActionType.Button, "<Keyboard>/leftShift");
+	public InputAction crouchAction = new InputAction("Crouch", InputActionType.Button, "<Keyboard>/leftCtrl");
+
+	void Reset()
+	{
+		lookAction = new InputAction("Look", InputActionType.Value);
+		moveAction = new InputAction("Move", InputActionType.Value);
+		runAction = new InputAction("Run", InputActionType.Button);
+		crouchAction = new InputAction("Crouch", InputActionType.Button);
+
+		EnsureDefaultBindings();
+	}
+
+	void EnsureDefaultBindings()
+	{
+		if (lookAction.bindings.Count == 0)
+		{
+			lookAction.AddBinding("<Mouse>/delta");
+			lookAction.AddBinding("<Gamepad>/rightStick");
+		}
+
+		if (moveAction.bindings.Count == 0)
+		{
+			moveAction.AddCompositeBinding("2DVector")
+				.With("Up", "<Keyboard>/w")
+				.With("Down", "<Keyboard>/s")
+				.With("Left", "<Keyboard>/a")
+				.With("Right", "<Keyboard>/d");
+			moveAction.AddBinding("<Gamepad>/leftStick");
+		}
+
+		if (runAction.bindings.Count == 0)
+		{
+			runAction.AddBinding("<Keyboard>/leftShift");
+			runAction.AddBinding("<Gamepad>/leftStickPress");
+		}
+
+		if (crouchAction.bindings.Count == 0)
+		{
+			crouchAction.AddBinding("<Keyboard>/leftCtrl");
+			crouchAction.AddBinding("<Gamepad>/buttonEast");
+		}
+	}
+
+	void OnEnable()
+	{
+		if (!useLocalInputs) return;
+
+		EnsureDefaultBindings();
+
+		lookAction.Enable();
+		moveAction.Enable();
+		runAction.Enable();
+		crouchAction.Enable();
+	}
+
+	void OnDisable()
+	{
+		if (!useLocalInputs) return;
+
+		lookAction.Disable();
+		moveAction.Disable();
+		runAction.Disable();
+		crouchAction.Disable();
+	}
+
 
 
 	void Start()

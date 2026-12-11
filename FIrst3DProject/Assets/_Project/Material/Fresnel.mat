@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Fresnel
-  m_Shader: {fileID: -6465566751694194690, guid: f30eb4169bec06b40ae7bdda8b5130e0, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 4354865d1614e9440874f2af8a45b946, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

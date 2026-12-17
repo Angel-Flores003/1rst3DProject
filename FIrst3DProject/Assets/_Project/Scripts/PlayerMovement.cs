@@ -1,24 +1,37 @@
-/*using System;
+using System;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
+	[Header("Movement")]
+	[SerializeField] private float walkSpeed = 2f;
+	[SerializeField] private float runSpeed = 5f;
+	[SerializeField] private float crouchSpeed = 1.2f;
+	[SerializeField] private float rotarionSpeed = 10f;
+
+	[Header("Jump and gravity")]
+	[SerializeField] private float jumpHeight = 1.2f;
+	[SerializeField] private float gravity = -9.81f;
+	[SerializeField] private float jumpDelay = 0.2f;
+
+	[Header("Crouch")]
+	[SerializeField] private float crouchHeight = 1.2f;
+
 	[Header("References")]
 	[SerializeField] private PlayerInputHandler input;
-
-    [Header("Settings")]
-    [SerializeField] private float walkSpeed = 2f;
-    [SerializeField] private float runSpeed = 5f;
-	
-	public event Action JumpStarted;
+	[SerializeField] private Transform cameraTransform;
 
 	private CharacterController controller;
-	private Camera cameraTransform;
-
-	private float targetSpeed;
+	private float verticalVelocity;
 	private float standingHeight;
+	private float jumpTimer = -1f;
 
-	
+	public float CurrentSpeed { get; private set; }
+	public bool IsCrouching { get; private set; }
+	public bool IsGrounded => controller.isGrounded;
+	public float VerticalVelocity => verticalVelocity;
+
+	public event Action JumpStarted;
 
     private void Awake()
     {
@@ -26,13 +39,27 @@ public class PlayerMovement : MonoBehaviour
         standingHeight = controller.height;
     }
 
+	private void OnEnable()
+	{
+		input.JumpPressed += OnJumpPressed;
+		input.CrouchPressed += OnCrouchPressed;
+	}
+
     void Update()
     {
-		// Al final de l’Update:
+		Vector3 moveDirection = GetMoveDirection();
+
+		float targetSpeed = GetTargetSpeed();
+		CurrentSpeed = targetSpeed * moveDirection.magnitude;
+
+		RotateTowards(moveDirection);
+		UpdateJumpPreparation();
+
 		Vector3 velocity = moveDirection * targetSpeed;
 		velocity.y = verticalVelocity;
 		controller.Move(velocity * Time.deltaTime);
 	}
+
 	private Vector3 GetMoveDirection()
 	{
 		Vector2 inputValue = input.MoveInput;
@@ -95,5 +122,8 @@ public class PlayerMovement : MonoBehaviour
 		controller.center = new Vector3(0f, newHeight / 2f, 0f);
 	}
 
+	private void RotateTowards(Vector3 vector3)
+	{
+
+	}
 }
-*/

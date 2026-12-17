@@ -8,8 +8,6 @@ public class PlayerInputHandler : MonoBehaviour
     public Vector2 MoveInput {get; private set;}
     public bool SprintHeld {get; private set;}
 
-	public event Action MovePressed;
-	public event Action SprintPressed;
 	public event Action JumpPressed;
 	public event Action CrouchPressed;
 	public event Action DiePressed;
@@ -20,7 +18,7 @@ public class PlayerInputHandler : MonoBehaviour
 	private InputAction jumpAction;
 	private InputAction crouchAction;
 	private InputAction dieAction;
-	private InputAction interactAction;
+	//private InputAction interactAction;
 
 	private void Awake()
     {
@@ -38,11 +36,8 @@ public class PlayerInputHandler : MonoBehaviour
 		sprintAction.performed += OnSprint;
 		sprintAction.canceled += OnSprint;
 		jumpAction.performed += OnJump;
-		jumpAction.canceled += OnJump;
 		crouchAction.performed += OnCrouch;
-		crouchAction.canceled += OnCrouch;
 		dieAction.performed += OnDie;
-		dieAction.canceled += OnDie;
 	}
 
 	private void OnDisable()
@@ -59,6 +54,11 @@ public class PlayerInputHandler : MonoBehaviour
 		dieAction.canceled -= OnDie;
 	}
 
+	private void Start()
+	{
+		Cursor.lockState = CursorLockMode.Locked;
+	}
+
 	private void OnMove(InputAction.CallbackContext context)
 	{
 		MoveInput = context.ReadValue<Vector2>();
@@ -66,7 +66,7 @@ public class PlayerInputHandler : MonoBehaviour
 
 	private void OnSprint(InputAction.CallbackContext context)
 	{
-		SprintPressed?.Invoke();
+		SprintHeld = context.ReadValueAsButton();
 	}
 	private void OnJump(InputAction.CallbackContext context)
 	{

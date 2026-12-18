@@ -46,7 +46,7 @@ public class PlayerMovement : MonoBehaviour
 		input.CrouchPressed += OnCrouchPressed;
 	}
 
-	private void OnDesable()
+	private void OnDisable()
 	{
 		input.JumpPressed -= OnJumpPressed;
 		input.CrouchPressed -= OnCrouchPressed;
@@ -108,7 +108,7 @@ public class PlayerMovement : MonoBehaviour
 
 		jumpTimer = jumpDelay;          // fase 1: comença a preparar-se
 		JumpStarted?.Invoke();
-	}
+    }
 
 	private void UpdateJumpPreparation()
 	{  // es crida a cada Update

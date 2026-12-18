@@ -1,5 +1,4 @@
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,13 +11,11 @@ public class PlayerInputHandler : MonoBehaviour
 	public event Action CrouchPressed;
 	public event Action DiePressed;
 
-
 	private InputAction moveAction;
 	private InputAction sprintAction;
 	private InputAction jumpAction;
 	private InputAction crouchAction;
 	private InputAction dieAction;
-	//private InputAction interactAction;
 
 	private void Awake()
     {
@@ -37,7 +34,7 @@ public class PlayerInputHandler : MonoBehaviour
 		sprintAction.canceled += OnSprint;
 		jumpAction.performed += OnJump;
 		crouchAction.performed += OnCrouch;
-		dieAction.performed += OnDie;
+		//dieAction.performed += OnDie;
 	}
 
 	private void OnDisable()
@@ -47,11 +44,8 @@ public class PlayerInputHandler : MonoBehaviour
 		sprintAction.performed -= OnSprint;
 		sprintAction.canceled -= OnSprint;
 		jumpAction.performed -= OnJump;
-		jumpAction.canceled -= OnJump;
 		crouchAction.performed -= OnCrouch;
-		crouchAction.canceled -= OnCrouch;
-		dieAction.performed -= OnDie;
-		dieAction.canceled -= OnDie;
+		//dieAction.performed -= OnDie;
 	}
 
 	private void Start()
